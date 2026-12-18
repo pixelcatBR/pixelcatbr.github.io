@@ -1,242 +1,735 @@
+
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>p
-   PixelCatBR — dev</title>
+<meta name="theme-color" content="#10151c">
+<meta name="description" content="PixelCatBR — projetos, experimentos e coisas feitas com código.">
+<title>PixelCatBR — Personal Hub</title>
+
 <style>
-    * { margin: 0; padding: 0; box-sizing: border-box; }
-    html, body {
-        width: 100%; min-height: 100%;
-        background: #0d1117;
-        color: #e6edf3;
-        font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
-        overflow-x: hidden;
+:root {
+    --bg: #10151c;
+    --panel: #171f29;
+    --panel2: #1d2936;
+    --border: #2b3948;
+    --text: #e6edf3;
+    --muted: #91a0af;
+    --blue: #65b8ff;
+    --green: #8bd49c;
+    --radius: 12px;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 85px;
+}
+
+body {
+    background:
+        radial-gradient(ellipse at 50% -20%, #20364c 0%, transparent 55%),
+        var(--bg);
+    color: var(--text);
+    font-family: "Segoe UI", system-ui, sans-serif;
+    line-height: 1.6;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+button, a {
+    -webkit-tap-highlight-color: transparent;
+}
+
+.container {
+    width: min(1080px, calc(100% - 36px));
+    margin: auto;
+}
+
+/* NAV */
+
+nav {
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    background: #10151ceF;
+    backdrop-filter: blur(14px);
+    border-bottom: 1px solid var(--border);
+}
+
+.nav-inner {
+    max-width: 1080px;
+    min-height: 64px;
+    margin: auto;
+    padding: 0 18px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+}
+
+.logo {
+    font-weight: 800;
+    font-size: 1.15rem;
+    letter-spacing: -.5px;
+}
+
+.logo span {
+    color: var(--blue);
+}
+
+.nav-links {
+    display: flex;
+    gap: 22px;
+    list-style: none;
+}
+
+.nav-links a {
+    color: var(--muted);
+    font-size: .9rem;
+    transition: color .2s;
+}
+
+.nav-links a:hover {
+    color: var(--blue);
+}
+
+/* HERO */
+
+.hero {
+    padding: 105px 0 85px;
+    border-bottom: 1px solid var(--border);
+}
+
+.hero-content {
+    max-width: 760px;
+}
+
+.eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    color: var(--green);
+    font-size: .82rem;
+    font-weight: 700;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    margin-bottom: 22px;
+}
+
+.eyebrow::before {
+    content: "";
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--green);
+    box-shadow: 0 0 12px #8bd49c88;
+}
+
+.hero h1 {
+    font-size: clamp(2.8rem, 8vw, 5rem);
+    line-height: 1.05;
+    letter-spacing: -3px;
+    margin-bottom: 20px;
+}
+
+.hero h1 span {
+    color: var(--blue);
+}
+
+.hero p {
+    color: var(--muted);
+    font-size: 1.13rem;
+    max-width: 620px;
+}
+
+.hero-actions {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-top: 30px;
+}
+
+.button {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    padding: 11px 18px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    font-weight: 700;
+    font-size: .92rem;
+    transition: .2s;
+}
+
+.button.primary {
+    background: var(--blue);
+    border-color: var(--blue);
+    color: #10151c;
+}
+
+.button:hover {
+    transform: translateY(-3px);
+    border-color: var(--blue);
+}
+
+/* TERMINAL */
+
+.terminal {
+    margin-top: 55px;
+    max-width: 620px;
+    background: #0b1016;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    overflow: hidden;
+    box-shadow: 0 18px 55px #0004;
+}
+
+.terminal-bar {
+    padding: 10px 14px;
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    background: #18222d;
+    border-bottom: 1px solid var(--border);
+    color: var(--muted);
+    font-size: .78rem;
+}
+
+.dot {
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    background: #526274;
+}
+
+.terminal-content {
+    padding: 19px;
+    color: #a6b6c6;
+    font: .86rem/2 monospace;
+}
+
+.terminal-content .prompt {
+    color: var(--green);
+}
+
+.terminal-content .command {
+    color: var(--blue);
+}
+
+/* SECTIONS */
+
+section {
+    padding: 78px 0;
+    border-bottom: 1px solid var(--border);
+}
+
+.section-heading {
+    margin-bottom: 30px;
+}
+
+.section-heading small {
+    color: var(--blue);
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    font-weight: 700;
+    font-size: .75rem;
+}
+
+.section-heading h2 {
+    font-size: 2rem;
+    letter-spacing: -.8px;
+    margin-top: 5px;
+}
+
+.section-heading p {
+    color: var(--muted);
+    margin-top: 6px;
+}
+
+/* PROJECTS */
+
+.project-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 16px;
+}
+
+.project {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 23px;
+    display: flex;
+    flex-direction: column;
+    min-height: 235px;
+    transition: .2s;
+}
+
+.project:hover {
+    border-color: var(--blue);
+    transform: translateY(-4px);
+    background: var(--panel2);
+}
+
+.project-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 17px;
+}
+
+.project-icon {
+    font-size: 1.8rem;
+}
+
+.project-type {
+    color: var(--muted);
+    font-size: .72rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.project h3 {
+    font-size: 1.25rem;
+    margin-bottom: 7px;
+}
+
+.project p {
+    color: var(--muted);
+    font-size: .91rem;
+    flex: 1;
+}
+
+.project-footer {
+    margin-top: 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+}
+
+.tags {
+    display: flex;
+    gap: 6px;
+    flex-wrap: wrap;
+}
+
+.tag {
+    color: var(--blue);
+    background: #65b8ff12;
+    border: 1px solid #65b8ff25;
+    border-radius: 5px;
+    padding: 3px 8px;
+    font-size: .7rem;
+}
+
+.project-link {
+    color: var(--blue);
+    font-size: .84rem;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+/* EXPERIMENTS */
+
+.experiment-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 13px;
+}
+
+.experiment {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 9px;
+    padding: 19px;
+}
+
+.experiment span {
+    font-size: 1.5rem;
+}
+
+.experiment h3 {
+    font-size: 1rem;
+    margin: 8px 0 5px;
+}
+
+.experiment p {
+    font-size: .85rem;
+    color: var(--muted);
+}
+
+/* ABOUT */
+
+.about {
+    display: grid;
+    grid-template-columns: 1.3fr .7fr;
+    gap: 35px;
+    align-items: start;
+}
+
+.about-text {
+    color: var(--muted);
+    max-width: 650px;
+}
+
+.about-text p + p {
+    margin-top: 15px;
+}
+
+.about-text strong {
+    color: var(--text);
+}
+
+.info-box {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 20px;
+}
+
+.info-box h3 {
+    font-size: .95rem;
+    margin-bottom: 13px;
+}
+
+.info-line {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 8px 0;
+    border-bottom: 1px solid var(--border);
+    font-size: .83rem;
+}
+
+.info-line:last-child {
+    border: none;
+}
+
+.info-line span:first-child {
+    color: var(--muted);
+}
+
+/* CONTACT */
+
+.contact-box {
+    background: linear-gradient(120deg, #192b3b, #18212b);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 32px;
+}
+
+.contact-box h2 {
+    font-size: 1.7rem;
+    margin-bottom: 8px;
+}
+
+.contact-box p {
+    color: var(--muted);
+    margin-bottom: 23px;
+}
+
+.contact-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+/* FOOTER */
+
+footer {
+    padding: 30px 0;
+    color: var(--muted);
+    font-size: .82rem;
+}
+
+.footer-inner {
+    display: flex;
+    justify-content: space-between;
+    gap: 15px;
+    flex-wrap: wrap;
+}
+
+/* MOBILE */
+
+@media (max-width: 680px) {
+    .nav-links {
+        gap: 12px;
     }
 
-    /* ===================== PORTFÓLIO ===================== */
-    .container { max-width: 1100px; margin: 0 auto; padding: 0 24px; }
+    .nav-links a {
+        font-size: .78rem;
+    }
 
-    /* Hero */
     .hero {
-        min-height: 100vh;
-        display: flex; flex-direction: column;
-        align-items: center; justify-content: center;
-        text-align: center;
-        padding: 60px 24px;
-        background:
-            radial-gradient(circle at 20% 20%, rgba(88,166,255,0.12), transparent 40%),
-            radial-gradient(circle at 80% 80%, rgba(255,0,0,0.08), transparent 40%);
+        padding: 75px 0 65px;
     }
-    .hero-avatar {
-        font-size: 90px; line-height: 1; margin-bottom: 8px;
-        animation: flutuar 3s ease-in-out infinite;
-    }
-    @keyframes flutuar {
-        0%,100% { transform: translateY(0) rotate(-3deg); }
-        50%     { transform: translateY(-12px) rotate(3deg); }
-    }
+
     .hero h1 {
-        font-size: clamp(2.4rem, 7vw, 4.4rem);
-        font-weight: 800; letter-spacing: -1px;
-        background: linear-gradient(90deg, #58a6ff, #bc8cff, #ff7b72);
-        -webkit-background-clip: text; background-clip: text;
-        -webkit-text-fill-color: transparent;
-        margin-bottom: 8px;
+        letter-spacing: -2px;
     }
-    .hero .handle { color: #8b949e; font-size: 1.1rem; margin-bottom: 20px; }
-    .hero p.tagline {
-        max-width: 640px; color: #c9d1d9; font-size: 1.15rem;
-        line-height: 1.6; margin-bottom: 32px;
-    }
-    .hero-botoes { display: flex; gap: 16px; flex-wrap: wrap; justify-content: center; margin-bottom: 40px; }
-    .btn {
-        display: inline-block; padding: 14px 28px; border-radius: 12px;
-        font-weight: 700; text-decoration: none; font-size: 1rem;
-        transition: transform .15s, box-shadow .15s;
-        border: 1px solid transparent;
-    }
-    .btn:hover { transform: translateY(-3px); }
-    .btn-primario { background: #238636; color: #fff; box-shadow: 0 6px 0 #0f5323; }
-    .btn-primario:hover { box-shadow: 0 9px 0 #0f5323; }
-    .btn-secundario { background: #21262d; color: #e6edf3; border-color: #30363d; box-shadow: 0 6px 0 #0d1117; }
-    .btn-secundario:hover { box-shadow: 0 9px 0 #0d1117; }
 
-    .badges { display: flex; gap: 10px; flex-wrap: wrap; justify-content: center; }
-    .badge {
-        background: #161b22; border: 1px solid #30363d; color: #8b949e;
-        padding: 8px 16px; border-radius: 999px; font-size: .85rem; font-weight: 600;
+    .project-grid,
+    .about {
+        grid-template-columns: 1fr;
     }
-    .badge strong { color: #58a6ff; }
 
-    /* Seções */
-    section { padding: 80px 0; }
-    section h2 {
-        font-size: clamp(1.6rem, 4vw, 2.2rem);
-        margin-bottom: 32px; display: flex; align-items: center; gap: 12px;
+    .experiment-grid {
+        grid-template-columns: 1fr;
     }
-    section h2::before {
-        content: ''; width: 6px; height: 1.2em; border-radius: 3px;
-        background: linear-gradient(#58a6ff, #bc8cff);
-    }
-    .sobre-texto { max-width: 720px; color: #c9d1d9; line-height: 1.8; font-size: 1.05rem; }
-    .sobre-texto strong { color: #58a6ff; }
 
-    /* Projetos */
-    .grid-projetos {
-        display: grid; gap: 22px;
-        grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    section {
+        padding: 60px 0;
     }
-    .card-projeto {
-        background: #161b22; border: 1px solid #30363d; border-radius: 14px;
-        padding: 24px; display: flex; flex-direction: column;
-        transition: transform .18s, border-color .18s, box-shadow .18s;
-    }
-    .card-projeto:hover {
-        transform: translateY(-6px); border-color: #58a6ff;
-        box-shadow: 0 14px 40px rgba(88,166,255,.15);
-    }
-    .card-projeto .emoji { font-size: 40px; margin-bottom: 12px; }
-    .card-projeto h3 { font-size: 1.25rem; margin-bottom: 8px; color: #e6edf3; }
-    .card-projeto p { color: #8b949e; line-height: 1.55; flex: 1; margin-bottom: 16px; font-size: .95rem; }
-    .tags { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 16px; }
-    .tag { background: #1f6feb22; color: #58a6ff; font-size: .72rem; font-weight: 700;
-           padding: 4px 10px; border-radius: 6px; text-transform: uppercase; letter-spacing: .5px; }
-    .card-projeto a.link-projeto {
-        color: #58a6ff; font-weight: 700; text-decoration: none; font-size: .9rem;
-    }
-    .card-projeto a.link-projeto:hover { text-decoration: underline; }
 
-    /* Skills */
-    .grid-skills {
-        display: grid; gap: 14px;
-        grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+    .project {
+        min-height: 210px;
     }
-    .skill {
-        background: #161b22; border: 1px solid #30363d; border-radius: 10px;
-        padding: 18px; text-align: center; font-weight: 700; color: #c9d1d9;
-        transition: border-color .15s, color .15s;
-    }
-    .skill:hover { border-color: #bc8cff; color: #bc8cff; }
-    .skill span { display: block; font-size: 26px; margin-bottom: 6px; }
+}
 
-    /* Contato */
-    .contato-links { display: flex; gap: 14px; flex-wrap: wrap; }
-    .contato-links a {
-        display: flex; align-items: center; gap: 10px;
-        background: #161b22; border: 1px solid #30363d; color: #e6edf3;
-        padding: 14px 22px; border-radius: 12px; text-decoration: none; font-weight: 600;
-        transition: transform .15s, border-color .15s;
+@media (max-width: 400px) {
+    .nav-inner {
+        flex-direction: column;
+        padding: 12px;
+        gap: 8px;
     }
-    .contato-links a:hover { transform: translateY(-3px); border-color: #58a6ff; }
-
-    footer {
-        text-align: center; padding: 40px 24px 60px;
-        color: #8b949e; font-size: .9rem; border-top: 1px solid #21262d;
-    }
+}
 </style>
 </head>
+
 <body>
 
-<!-- ===================== PORTFÓLIO ===================== -->
-<header class="hero">
-    <h1>PixelCatBR</h1>
-    <div class="handle">@pixelcatBR · dev</div>
-    <p class="tagline">
-        Desenvolvedor backend que gosta de sistemas bem feitos e de refrigerantes de guaraná.
-    </p>
-    <div class="hero-botoes">
-        <a href="#projetos" class="btn btn-primario">Ver projetos</a>
-        <a href="#contato" class="btn btn-secundario">Falar comigo</a>
+<nav>
+    <div class="nav-inner">
+        <a class="logo" href="#">Pixel<span>Cat</span>BR</a>
+
+        <ul class="nav-links">
+            <li><a href="#projetos">Projetos</a></li>
+            <li><a href="#experimentos">Experimentos</a></li>
+            <li><a href="#sobre">Sobre</a></li>
+            <li><a href="#contato">Contato</a></li>
+        </ul>
     </div>
-    <div class="badges">
-        <span class="badge"><strong>Python</strong></span>
-        <span class="badge"><strong>Flask</strong></span>
-        <span class="badge"><strong>CLI</strong></span>
-        <span class="badge"><strong>ShellScript</strong></span>
-        <span class="badge"><strong>Docker</strong></span>
-        <span class="badge"><strong>Linux</strong></span>
+</nav>
+
+<header class="hero">
+    <div class="container">
+        <div class="hero-content">
+            <div class="eyebrow">Personal project hub</div>
+
+            <h1>Olá, eu sou o <span>PixelCatBR.</span></h1>
+
+            <p>
+                Desenvolvendo projetos, experimentando ideias e
+                construindo coisas que provavelmente não precisavam
+                existir, mas existem.
+            </p>
+
+            <div class="hero-actions">
+                <a href="#projetos" class="button primary">Explorar projetos ↗</a>
+                <a href="https://github.com/pixelcatBR" class="button" target="_blank" rel="noopener">GitHub ↗</a>
+            </div>
+        </div>
+
+        <div class="terminal">
+            <div class="terminal-bar">
+                <span class="dot"></span>
+                <span class="dot"></span>
+                <span class="dot"></span>
+                <span style="margin-left:8px">pixelcat@personal: ~</span>
+            </div>
+
+            <div class="terminal-content">
+                <div><span class="prompt">pixelcat@dev:~$</span> <span class="command">whoami</span></div>
+                <div>independent developer</div>
+                <div><span class="prompt">pixelcat@dev:~$</span> <span class="command">ls projects/</span></div>
+                <div>StartupCow/ Replay/ MooTube/ MooPet/</div>
+                <div><span class="prompt">pixelcat@dev:~$</span> <span class="command">echo "keep building"</span></div>
+                <div>keep building_</div>
+            </div>
+        </div>
     </div>
 </header>
 
 <main class="container">
 
-    <section id="sobre">
-        <h2>Sobre</h2>
-        <p class="sobre-texto">
-            Oi! Sou o <strong>pixelcatBR</strong>, dev focado em backend e infraestrutura.
-            Gosto de APIs pequenas e eficientes, código legível, automação e resolver problemas
-            que ninguém quer resolver.
-        </p>
-    </section>
-
     <section id="projetos">
-        <h2>Projetos principais</h2>
-        <div class="grid-projetos">
+        <div class="section-heading">
+            <small>01 / Portfolio</small>
+            <h2>Projetos</h2>
+            <p>Algumas das coisas que já saíram da minha cabeça e foram parar no código.</p>
+        </div>
 
-            <article class="card-projeto">
-                <div class="emoji">🐮</div>
+        <div class="project-grid">
+
+            <article class="project">
+                <div class="project-top">
+                    <span class="project-icon">🐮</span>
+                    <span class="project-type">Desktop · Python</span>
+                </div>
                 <h3>StartupCow</h3>
-                <p>Uma vaca overlay que aparece toda vez que o computador liga. feita com PyQt5 e python.</p>
-                <div class="tags"><span class="tag">Python</span><span class="tag">CSS</span><span class="tag">PyQt5</span></div>
-                <a href="https://github.com/StartupCow/StartupCow" class="link-projeto">Ver repositório →</a>
+                <p>Uma vaca em formato de overlay que aparece na área de trabalho do computador. Porque todo computador merece uma vaca.</p>
+                <div class="project-footer">
+                    <div class="tags">
+                        <span class="tag">Python</span>
+                        <span class="tag">PyQt5</span>
+                    </div>
+                    <a class="project-link" href="https://github.com/StartupCow/StartupCow" target="_blank" rel="noopener">Repositório ↗</a>
+                </div>
             </article>
 
-            <article class="card-projeto">
-                <div class="emoji">⚙️</div>
+            <article class="project">
+                <div class="project-top">
+                    <span class="project-icon">⚙️</span>
+                    <span class="project-type">CLI · Python</span>
+                </div>
                 <h3>Replay</h3>
-                <p>Uma CLI feita para beckup estrutural de projetos apartir de um arquivo .rpl.</p>
-                <div class="tags"><span class="tag">Python</span><span class="tag">CLI</span><span class="tag">ArgParse</span></div>
-                <a href="https://github.com/pixelcatBR/replay/" class="link-projeto">Ver repositório →</a>
+                <p>Uma ferramenta de linha de comando para reconstruir a estrutura de projetos a partir de um arquivo .rpl.</p>
+                <div class="project-footer">
+                    <div class="tags">
+                        <span class="tag">Python</span>
+                        <span class="tag">CLI</span>
+                    </div>
+                    <a class="project-link" href="https://github.com/pixelcatBR/replay/" target="_blank" rel="noopener">Repositório ↗</a>
+                </div>
             </article>
 
-            <article class="card-projeto">
-                <div class="emoji">🎥</div>
+            <article class="project">
+                <div class="project-top">
+                    <span class="project-icon">🎥</span>
+                    <span class="project-type">Docker · Web</span>
+                </div>
                 <h3>MooTube</h3>
-                <p>Uma ferramenta docker que permite baixar vídeos do youtube com yt-dlp de forma simplificada.</p>
-                <div class="tags"><span class="tag">python</span><span class="tag">yt-dlp</span><span class="tag">Docker</span></div>
-                <a href="https://github.com/themooproject/MooTube" class="link-projeto">Ver repositório →</a>
+                <p>Uma ferramenta baseada em Docker que simplifica o uso do yt-dlp para baixar vídeos do YouTube.</p>
+                <div class="project-footer">
+                    <div class="tags">
+                        <span class="tag">Python</span>
+                        <span class="tag">Docker</span>
+                    </div>
+                    <a class="project-link" href="https://github.com/themooproject/MooTube" target="_blank" rel="noopener">Repositório ↗</a>
+                </div>
             </article>
 
-            <article class="card-projeto">
-                <div class="emoji">🐮</div>
+            <article class="project">
+                <div class="project-top">
+                    <span class="project-icon">🐮</span>
+                    <span class="project-type">Desktop · Python</span>
+                </div>
                 <h3>MooPet</h3>
-                <p>Uma vaca DesktopPet que anda pela tela e interage com o úsuario.</p>
-                <div class="tags"><span class="tag">Python</span><span class="tag">Tkinter</span><span class="tag">UX</span></div>
-                <a href="https://github.com/themooproject/MooPet" class="link-projeto">Ver repositório →</a>
+                <p>Uma vaca Desktop Pet que caminha pela tela e interage com o usuário.</p>
+                <div class="project-footer">
+                    <div class="tags">
+                        <span class="tag">Python</span>
+                        <span class="tag">Tkinter</span>
+                    </div>
+                    <a class="project-link" href="https://github.com/themooproject/MooPet" target="_blank" rel="noopener">Repositório ↗</a>
+                </div>
             </article>
 
         </div>
     </section>
 
-    <section id="skills">
-        <h2>Skills</h2>
-        <div class="grid-skills">
-            <div class="skill"><span>🐍</span>Python</div>
-            <div class="skill"><span>💻</span>ShellScript</div>
-            <div class="skill"><span>🖥️</span>CLI</div>
-            <div class="skill"><span>🎺</span>Flask</div>
-            <div class="skill"><span>🐳</span>Docker</div>
-            <div class="skill"><span>🐧</span>Linux</div>
-            <div class="skill"><span>🔧</span>Git</div>
-           <div class="skill"><span>💻</span>Subprocess</div>
+    <section id="experimentos">
+        <div class="section-heading">
+            <small>02 / Playground</small>
+            <h2>Experimentos & interesses</h2>
+            <p>Nem tudo precisa virar um grande projeto. Algumas coisas são interessantes só por serem experimentos.</p>
+        </div>
+
+        <div class="experiment-grid">
+
+            <article class="experiment">
+                <span>🐧</span>
+                <h3>Linux & sistemas</h3>
+                <p>Distribuições, ambientes gráficos, servidores e experiências com sistemas operacionais.</p>
+            </article>
+
+            <article class="experiment">
+                <span>🔩</span>
+                <h3>Hardware & maker</h3>
+                <p>Pequenos projetos físicos, impressão 3D, eletrônica e reaproveitamento de equipamentos.</p>
+            </article>
+
+            <article class="experiment">
+                <span>💻</span>
+                <h3>Software experimental</h3>
+                <p>Ferramentas, automações, interfaces diferentes e ideias que merecem sair do papel.</p>
+            </article>
+
+        </div>
+    </section>
+
+    <section id="sobre">
+        <div class="section-heading">
+            <small>03 / About</small>
+            <h2>Sobre mim</h2>
+        </div>
+
+        <div class="about">
+            <div class="about-text">
+                <p>
+                    Oi! Sou o <strong>pixelcatBR</strong>, desenvolvedor
+                    independente interessado em programação, sistemas,
+                    infraestrutura e criação de ferramentas.
+                </p>
+
+                <p>
+                    Gosto de aprender construindo. Minhas ideias vão de
+                    pequenas ferramentas em Python a projetos web,
+                    experiências com Linux e softwares com propostas
+                    um pouco fora do comum.
+                </p>
+
+                <p>
+                    Não acho que todo software precise ser sério,
+                    corporativo ou resolver um problema gigantesco.
+                    Às vezes, uma ideia divertida já é um bom motivo
+                    para criar alguma coisa.
+                </p>
+            </div>
+
+            <aside class="info-box">
+                <h3>Minha bancada</h3>
+                <div class="info-line"><span>Linguagens</span><span>Python · JS</span></div>
+                <div class="info-line"><span>Web</span><span>HTML · CSS · Flask</span></div>
+                <div class="info-line"><span>Ambiente</span><span>Linux</span></div>
+                <div class="info-line"><span>Ferramentas</span><span>Git · Docker</span></div>
+                <div class="info-line"><span>Abordagem</span><span>Experimentação</span></div>
+            </aside>
         </div>
     </section>
 
     <section id="contato">
-        <h2>Contato</h2>
-        <div class="contato-links">
-            <a href="https://github.com/pixelcatBR" target="_blank" rel="noopener">🐱 GitHub</a>
-            <a href="mailto:pixelcatBR@protonmail.com">✉️ E-mail</a>
+        <div class="contact-box">
+            <h2>Vamos conversar?</h2>
+            <p>Quer conhecer meus projetos, sugerir alguma coisa ou simplesmente entrar em contato?</p>
+
+            <div class="contact-links">
+                <a class="button primary" href="https://github.com/pixelcatBR" target="_blank" rel="noopener">🐱 GitHub ↗</a>
+                <a class="button" href="mailto:pixelcatBR@protonmail.com">✉️ E-mail</a>
+            </div>
         </div>
     </section>
 
 </main>
 
 <footer>
-    <p>© 2026 pixelcatBR — feito com guaraná e código.</p>
+    <div class="container footer-inner">
+        <span>© 2026 pixelcatBR</span>
+        <span>Feito com guaraná e código. 🥤</span>
+    </div>
 </footer>
 
 </body>
 </html>
+   
