@@ -3,445 +3,603 @@
 <html lang="pt-BR">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#0d1117">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#10151c">
+<meta name="description" content="PixelCatBR — projetos, experimentos e coisas feitas com código.">
 <title>PixelCatBR — Personal Hub</title>
 
 <style>
 :root {
-  --bg:#0d1117;
-  --panel:#161b22;
-  --border:#30363d;
-  --text:#e6edf3;
-  --muted:#8b949e;
-  --blue:#58a6ff;
-  --green:#7ee787;
-  --purple:#bc8cff;
+    --bg: #10151c;
+    --panel: #171f29;
+    --panel2: #1d2936;
+    --border: #2b3948;
+    --text: #e6edf3;
+    --muted: #91a0af;
+    --blue: #65b8ff;
+    --green: #8bd49c;
+    --radius: 12px;
 }
 
-* { box-sizing:border-box; }
-html { scroll-behavior:smooth; }
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 85px;
+}
 
 body {
-  margin:0;
-  background:var(--bg);
-  color:var(--text);
-  font-family:system-ui,sans-serif;
-  line-height:1.6;
-  transition:background .3s,color .3s;
+    background:
+        radial-gradient(ellipse at 50% -20%, #20364c 0%, transparent 55%),
+        var(--bg);
+    color: var(--text);
+    font-family: "Segoe UI", system-ui, sans-serif;
+    line-height: 1.6;
 }
 
-a { color:inherit;text-decoration:none; }
-button,input { font:inherit; }
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+button, a {
+    -webkit-tap-highlight-color: transparent;
+}
 
 .container {
-  width:min(1050px,90%);
-  margin:auto;
+    width: min(1080px, calc(100% - 36px));
+    margin: auto;
 }
 
+/* NAV */
+
 nav {
-  position:sticky;
-  top:0;
-  z-index:20;
-  background:#0d1117ed;
-  backdrop-filter:blur(12px);
-  border-bottom:1px solid var(--border);
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    background: #10151ceF;
+    backdrop-filter: blur(14px);
+    border-bottom: 1px solid var(--border);
 }
 
 .nav-inner {
-  display:flex;
-  justify-content:space-between;
-  align-items:center;
-  padding:15px 0;
-  gap:15px;
+    max-width: 1080px;
+    min-height: 64px;
+    margin: auto;
+    padding: 0 18px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
 }
 
 .logo {
-  font-weight:800;
-  font-size:19px;
-  cursor:pointer;
-  user-select:none;
+    font-weight: 800;
+    font-size: 1.15rem;
+    letter-spacing: -.5px;
 }
 
-.logo span { color:var(--blue); }
+.logo span {
+    color: var(--blue);
+}
 
 .nav-links {
-  display:flex;
-  gap:20px;
-  flex-wrap:wrap;
-  font-size:13px;
-  color:var(--muted);
+    display: flex;
+    gap: 22px;
+    list-style: none;
 }
 
-.nav-links a:hover { color:var(--blue); }
+.nav-links a {
+    color: var(--muted);
+    font-size: .9rem;
+    transition: color .2s;
+}
+
+.nav-links a:hover {
+    color: var(--blue);
+}
+
+/* HERO */
 
 .hero {
-  padding:90px 0 75px;
-  display:grid;
-  grid-template-columns:1.1fr .9fr;
-  gap:35px;
-  align-items:center;
+    padding: 105px 0 85px;
+    border-bottom: 1px solid var(--border);
+}
+
+.hero-content {
+    max-width: 760px;
 }
 
 .eyebrow {
-  color:var(--green);
-  font-family:monospace;
-  font-size:13px;
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    color: var(--green);
+    font-size: .82rem;
+    font-weight: 700;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    margin-bottom: 22px;
 }
 
-h1 {
-  font-size:clamp(38px,7vw,65px);
-  line-height:1.05;
-  margin:12px 0;
-  letter-spacing:-2px;
+.eyebrow::before {
+    content: "";
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--green);
+    box-shadow: 0 0 12px #8bd49c88;
 }
 
-h1 span { color:var(--blue); }
+.hero h1 {
+    font-size: clamp(2.8rem, 8vw, 5rem);
+    line-height: 1.05;
+    letter-spacing: -3px;
+    margin-bottom: 20px;
+}
+
+.hero h1 span {
+    color: var(--blue);
+}
 
 .hero p {
-  color:var(--muted);
-  max-width:580px;
+    color: var(--muted);
+    font-size: 1.13rem;
+    max-width: 620px;
 }
 
-.buttons {
-  display:flex;
-  gap:12px;
-  flex-wrap:wrap;
-  margin-top:25px;
+.hero-actions {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-top: 30px;
 }
 
-.btn {
-  display:inline-block;
-  padding:10px 17px;
-  border-radius:7px;
-  border:1px solid var(--border);
-  font-size:14px;
-  cursor:pointer;
-  background:var(--panel);
-  color:var(--text);
+.button {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    padding: 11px 18px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    font-weight: 700;
+    font-size: .92rem;
+    transition: .2s;
 }
 
-.btn.primary {
-  background:#238636;
-  border-color:#238636;
-  color:white;
+.button.primary {
+    background: var(--blue);
+    border-color: var(--blue);
+    color: #10151c;
 }
 
-.btn:hover { filter:brightness(1.2); }
-
-/* TERMINAL INTEGRADO */
-
-.hero-panel {
-  background:#080d12;
-  border:1px solid var(--border);
-  border-radius:12px;
-  overflow:hidden;
-  box-shadow:0 15px 45px #0004;
-  font-family:monospace;
-  font-size:13px;
-  min-width:0;
+.button:hover {
+    transform: translateY(-3px);
+    border-color: var(--blue);
 }
 
-.panel-top {
-  display:flex;
-  gap:6px;
-  align-items:center;
-  padding:13px;
-  background:#161b22;
-  border-bottom:1px solid var(--border);
+/* TERMINAL */
+
+.terminal {
+    margin-top: 55px;
+    max-width: 620px;
+    background: #0b1016;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    overflow: hidden;
+    box-shadow: 0 18px 55px #0004;
+}
+
+.terminal-bar {
+    padding: 10px 14px;
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    background: #18222d;
+    border-bottom: 1px solid var(--border);
+    color: var(--muted);
+    font-size: .78rem;
 }
 
 .dot {
-  width:9px;
-  height:9px;
-  border-radius:50%;
-  background:#ff7b72;
-}
-.dot:nth-child(2) { background:#d29922; }
-.dot:nth-child(3) { background:#3fb950; }
-
-.panel-title {
-  margin-left:7px;
-  color:var(--muted);
-  font-size:11px;
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    background: #526274;
 }
 
-#terminal-screen {
-  height:280px;
-  overflow-y:auto;
-  padding:16px;
-  color:#c9d1d9;
-  scrollbar-width:thin;
-  scrollbar-color:#30363d transparent;
+.terminal-content {
+    padding: 19px;
+    color: #a6b6c6;
+    font: .86rem/1.8 monospace;
+    min-height: 190px;
+    max-height: 430px;
+    overflow-y: auto;
+    overflow-x: hidden;
+    overflow-wrap: anywhere;
+    scrollbar-width: thin;
+    scrollbar-color: #34485c #0b1016;
 }
 
-.terminal-line {
-  display:flex;
-  gap:8px;
-  align-items:center;
-  margin-top:8px;
+.terminal-content .prompt {
+    color: var(--green);
 }
 
-.prompt {
-  color:var(--green);
-  white-space:nowrap;
-}
-
-#terminal-input {
-  flex:1;
-  min-width:0;
-  color:var(--green);
-  background:transparent;
-  border:0;
-  outline:0;
-  font-family:monospace;
-  font-size:13px;
-  caret-color:var(--green);
+.terminal-content .command {
+    color: var(--blue);
 }
 
 .terminal-output {
-  white-space:pre-wrap;
-  overflow-wrap:anywhere;
-  margin:0 0 5px;
+    min-height: 1px;
 }
 
-.terminal-muted { color:#8b949e; }
-.terminal-green { color:var(--green); }
-.terminal-blue { color:var(--blue); }
-.terminal-purple { color:var(--purple); }
-.terminal-error { color:#ff7b72; }
-
-.terminal-help {
-  color:#8b949e;
-  font-size:11px;
-  padding:0 16px 13px;
+.terminal-line {
+    white-space: pre-wrap;
+    min-height: 1.8em;
 }
 
-/* SEÇÕES */
-
-section { padding:65px 0; }
-
-.section-title {
-  font-size:25px;
-  margin-bottom:8px;
+.terminal-input-row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    min-width: 0;
+    white-space: nowrap;
 }
 
-.section-description {
-  color:var(--muted);
-  margin-bottom:30px;
+.terminal-input {
+    flex: 1;
+    min-width: 0;
+    width: 100%;
+    background: transparent;
+    border: none;
+    outline: none;
+    color: var(--blue);
+    font: inherit;
+    caret-color: var(--green);
 }
 
-.grid {
-  display:grid;
-  grid-template-columns:repeat(2,1fr);
-  gap:15px;
+.terminal-input::placeholder {
+    color: #536273;
 }
 
-.card {
-  background:var(--panel);
-  border:1px solid var(--border);
-  border-radius:10px;
-  padding:20px;
-  transition:transform .2s,border-color .2s;
+.terminal-game[hidden] {
+    display: none !important;
 }
 
-.card:hover {
-  transform:translateY(-3px);
-  border-color:var(--blue);
+.terminal-game {
+    margin-top: 12px;
 }
 
-.card h3 { margin:0 0 8px; }
-
-.card p {
-  color:var(--muted);
-  font-size:14px;
+.game-toolbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 10px;
+    color: var(--green);
+    font-size: .8rem;
 }
 
-.card small {
-  color:var(--green);
-  font-family:monospace;
+.game-exit {
+    background: #253343;
+    color: var(--text);
+    border: 1px solid var(--border);
+    border-radius: 5px;
+    padding: 5px 10px;
+    font: inherit;
+    cursor: pointer;
 }
 
-.card .details {
-  display:none;
-  margin-top:12px;
-  padding-top:12px;
-  border-top:1px solid var(--border);
-  color:var(--green);
-  font-size:13px;
+.game-exit:hover {
+    border-color: var(--blue);
+    color: var(--blue);
 }
 
-.card.expanded .details { display:block; }
-
-.experiments {
-  display:grid;
-  grid-template-columns:repeat(3,1fr);
-  gap:12px;
+.game-frame {
+    display: block;
+    width: 100%;
+    height: 310px;
+    border: 1px solid var(--border);
+    border-radius: 7px;
+    background: #000;
 }
 
-.experiment {
-  background:var(--panel);
-  border:1px solid var(--border);
-  border-radius:9px;
-  padding:18px;
-  cursor:pointer;
-  text-align:left;
-  color:var(--text);
+.terminal-note {
+    color: #718296;
+    font-size: .75rem;
+    margin-top: 8px;
 }
 
-.experiment:hover { border-color:var(--purple); }
+/* SECTIONS */
 
-.experiment span {
-  font-size:25px;
-  display:block;
+section {
+    padding: 78px 0;
+    border-bottom: 1px solid var(--border);
 }
 
-.experiment p {
-  font-size:13px;
-  color:var(--muted);
+.section-heading {
+    margin-bottom: 30px;
+}
+
+.section-heading small {
+    color: var(--blue);
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    font-weight: 700;
+    font-size: .75rem;
+}
+
+.section-heading h2 {
+    font-size: 2rem;
+    letter-spacing: -.8px;
+    margin-top: 5px;
+}
+
+.section-heading p {
+    color: var(--muted);
+    margin-top: 6px;
+}
+
+/* PROJECTS */
+
+.project-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 16px;
+}
+
+.project {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 23px;
+    display: flex;
+    flex-direction: column;
+    min-height: 235px;
+    transition: .2s;
+}
+
+.project:hover {
+    border-color: var(--blue);
+    transform: translateY(-4px);
+    background: var(--panel2);
+}
+
+.project-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 17px;
+}
+
+.project-icon {
+    font-size: 1.8rem;
+}
+
+.project-type {
+    color: var(--muted);
+    font-size: .72rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.project h3 {
+    font-size: 1.25rem;
+    margin-bottom: 7px;
+}
+
+.project p {
+    color: var(--muted);
+    font-size: .91rem;
+    flex: 1;
+}
+
+.project-footer {
+    margin-top: 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
 }
 
 .tags {
-  display:flex;
-  flex-wrap:wrap;
-  gap:8px;
+    display: flex;
+    gap: 6px;
+    flex-wrap: wrap;
 }
 
 .tag {
-  border:1px solid var(--border);
-  background:var(--panel);
-  padding:5px 11px;
-  border-radius:20px;
-  font-size:12px;
-  color:var(--muted);
+    color: var(--blue);
+    background: #65b8ff12;
+    border: 1px solid #65b8ff25;
+    border-radius: 5px;
+    padding: 3px 8px;
+    font-size: .7rem;
 }
 
-.about-box {
-  border-left:3px solid var(--blue);
-  padding:5px 0 5px 20px;
-  color:var(--muted);
-  max-width:700px;
+.project-link {
+    color: var(--blue);
+    font-size: .84rem;
+    font-weight: 700;
+    white-space: nowrap;
 }
+
+/* EXPERIMENTS */
+
+.experiment-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 13px;
+}
+
+.experiment {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 9px;
+    padding: 19px;
+}
+
+.experiment span {
+    font-size: 1.5rem;
+}
+
+.experiment h3 {
+    font-size: 1rem;
+    margin: 8px 0 5px;
+}
+
+.experiment p {
+    font-size: .85rem;
+    color: var(--muted);
+}
+
+/* ABOUT */
+
+.about {
+    display: grid;
+    grid-template-columns: 1.3fr .7fr;
+    gap: 35px;
+    align-items: start;
+}
+
+.about-text {
+    color: var(--muted);
+    max-width: 650px;
+}
+
+.about-text p + p {
+    margin-top: 15px;
+}
+
+.about-text strong {
+    color: var(--text);
+}
+
+.info-box {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 20px;
+}
+
+.info-box h3 {
+    font-size: .95rem;
+    margin-bottom: 13px;
+}
+
+.info-line {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 8px 0;
+    border-bottom: 1px solid var(--border);
+    font-size: .83rem;
+}
+
+.info-line:last-child {
+    border: none;
+}
+
+.info-line span:first-child {
+    color: var(--muted);
+}
+
+/* CONTACT */
+
+.contact-box {
+    background: linear-gradient(120deg, #192b3b, #18212b);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 32px;
+}
+
+.contact-box h2 {
+    font-size: 1.7rem;
+    margin-bottom: 8px;
+}
+
+.contact-box p {
+    color: var(--muted);
+    margin-bottom: 23px;
+}
+
+.contact-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+/* FOOTER */
 
 footer {
-  border-top:1px solid var(--border);
-  padding:30px 0;
-  color:var(--muted);
-  font-size:13px;
-  text-align:center;
+    padding: 30px 0;
+    color: var(--muted);
+    font-size: .82rem;
 }
 
-footer span { cursor:pointer; }
-footer span:hover { color:var(--green); }
-
-/* DOOM */
-
-#doom-window {
-  display:none;
-  position:fixed;
-  inset:3%;
-  z-index:300;
-  background:black;
-  border:2px solid var(--green);
-  border-radius:10px;
-  overflow:hidden;
+.footer-inner {
+    display: flex;
+    justify-content: space-between;
+    gap: 15px;
+    flex-wrap: wrap;
 }
 
-#doom-window iframe {
-  width:100%;
-  height:calc(100% - 40px);
-  border:0;
+/* MOBILE */
+
+@media (max-width: 680px) {
+    .nav-links {
+        gap: 12px;
+    }
+
+    .nav-links a {
+        font-size: .78rem;
+    }
+
+    .hero {
+        padding: 75px 0 65px;
+    }
+
+    .hero h1 {
+        letter-spacing: -2px;
+    }
+
+    .project-grid,
+    .about {
+        grid-template-columns: 1fr;
+    }
+
+    .experiment-grid {
+        grid-template-columns: 1fr;
+    }
+
+    section {
+        padding: 60px 0;
+    }
+
+    .project {
+        min-height: 210px;
+    }
+
+    .terminal-content {
+        padding: 14px;
+        font-size: .78rem;
+    }
+
+    .game-frame {
+        height: 240px;
+    }
 }
 
-#doom-close {
-  width:100%;
-  height:40px;
-  background:#161b22;
-  color:white;
-  border:0;
-  cursor:pointer;
-}
-
-/* MODAL */
-
-#secret-modal {
-  display:none;
-  position:fixed;
-  inset:0;
-  z-index:400;
-  background:#000b;
-  align-items:center;
-  justify-content:center;
-  padding:20px;
-}
-
-#secret-modal.open { display:flex; }
-
-.modal-content {
-  background:var(--panel);
-  border:1px solid var(--border);
-  border-radius:12px;
-  padding:25px;
-  max-width:420px;
-  width:100%;
-  text-align:center;
-}
-
-#toast {
-  position:fixed;
-  bottom:20px;
-  left:50%;
-  transform:translateX(-50%);
-  background:#161b22;
-  color:var(--green);
-  border:1px solid var(--border);
-  padding:10px 16px;
-  border-radius:8px;
-  opacity:0;
-  pointer-events:none;
-  transition:opacity .3s;
-  z-index:500;
-  font-family:monospace;
-  text-align:center;
-}
-
-#toast.show { opacity:1; }
-
-/* TEMAS */
-
-body.matrix {
-  background:#001000;
-  color:#00ff55;
-}
-
-body.matrix .card,
-body.matrix .hero-panel {
-  border-color:#087a30;
-}
-
-body.retro {
-  --bg:#17120b;
-  --panel:#282015;
-  --border:#65502d;
-  --text:#f5dfae;
-  --muted:#c1a879;
-  --blue:#e4b75b;
-  --green:#b5d98c;
-}
-
-@media(max-width:700px) {
-  .hero {
-    grid-template-columns:1fr;
-    padding-top:60px;
-  }
-  .grid { grid-template-columns:1fr; }
-  .experiments { grid-template-columns:1fr; }
-  .nav-inner {
-    align-items:flex-start;
-    flex-direction:column;
-  }
-  #terminal-screen { height:260px; }
-  #doom-window { inset:2%; }
+@media (max-width: 400px) {
+    .nav-inner {
+        flex-direction: column;
+        padding: 12px;
+        gap: 8px;
+    }
 }
 </style>
 </head>
@@ -449,730 +607,757 @@ body.retro {
 <body>
 
 <nav>
-  <div class="container nav-inner">
-    <div class="logo" id="logo">Pixel<span>Cat</span>BR.</div>
-    <div class="nav-links">
-      <a href="#projetos">Projetos</a>
-      <a href="#experimentos">Experimentos</a>
-      <a href="#sobre">Sobre</a>
-      <a href="#contato">Contato</a>
+    <div class="nav-inner">
+        <a class="logo" href="#">Pixel<span>Cat</span>BR</a>
+
+        <ul class="nav-links">
+            <li><a href="#projetos">Projetos</a></li>
+            <li><a href="#experimentos">Experimentos</a></li>
+            <li><a href="#sobre">Sobre</a></li>
+            <li><a href="#contato">Contato</a></li>
+        </ul>
     </div>
-  </div>
 </nav>
 
-<main>
+<header class="hero">
+    <div class="container">
+        <div class="hero-content">
+            <div class="eyebrow">Personal project hub</div>
 
-<div class="container hero">
-  <div>
-    <div class="eyebrow">INDEPENDENT DEVELOPER / PIXELCATBR</div>
-    <h1>Olá, eu sou<br><span>PixelCatBR.</span></h1>
-    <p>
-      Desenvolvedor independente interessado em software,
-      sistemas e ideias fora do comum. Construindo projetos
-      que misturam curiosidade, experimentação e tecnologia.
-    </p>
+            <h1>Olá, eu sou o <span>PixelCatBR.</span></h1>
 
-    <div class="buttons">
-      <a class="btn primary" href="#projetos">Explorar projetos</a>
-      <a class="btn" href="#contato">Contato</a>
-    </div>
-  </div>
+            <p>
+                Desenvolvendo projetos, experimentando ideias e
+                construindo coisas que provavelmente não precisavam
+                existir, mas existem.
+            </p>
 
-  <!-- TERMINAL INTERATIVO NO PRÓPRIO PAINEL -->
-  <div class="hero-panel">
-    <div class="panel-top">
-      <div class="dot"></div>
-      <div class="dot"></div>
-      <div class="dot"></div>
-      <span class="panel-title">pixelcat@personal: ~</span>
-    </div>
-
-    <div id="terminal-screen">
-      <div class="terminal-output terminal-muted">
-PixelCatBR system initialized.
-Bem-vindo ao terminal pessoal.
-Digite 'help' para ver os comandos.
-      </div>
-    </div>
-
-    <div class="terminal-line" style="padding:0 16px 14px">
-      <span class="prompt" id="terminal-prompt">pixelcat@personal:~$</span>
-      <input id="terminal-input" autocomplete="off"
-        spellcheck="false" aria-label="Comando do terminal">
-    </div>
-
-    <div class="terminal-help">
-      Simulated Unix environment · JavaScript
-    </div>
-  </div>
-</div>
-
-<section id="projetos">
-  <div class="container">
-    <h2 class="section-title">Projetos em destaque</h2>
-    <p class="section-description">
-      Algumas coisas que estou construindo.
-      Clique nos cartões para descobrir detalhes.
-    </p>
-
-    <div class="grid">
-
-      <article class="card">
-        <small>STARTUPCOW FAMILY</small>
-        <h3>🐄 BenchMoo</h3>
-        <p>Um benchmark com vacas, pontuações,
-        disputas e rankings.</p>
-        <a class="btn" href="https://github.com/StartupCow/BenchMoo"
-           target="_blank" rel="noopener">GitHub ↗</a>
-        <div class="details">
-          MooScore não é uma unidade reconhecida pelo SI. Ainda.
+            <div class="hero-actions">
+                <a href="#projetos" class="button primary">Explorar projetos ↗</a>
+                <a href="https://github.com/pixelcatBR" class="button" target="_blank" rel="noopener">GitHub ↗</a>
+            </div>
         </div>
-      </article>
 
-      <article class="card">
-        <small>STARTUPCOW</small>
-        <h3>🐮 StartupCow</h3>
-        <p>Uma experiência de inicialização com
-        uma vaca no meio do caminho.</p>
-        <a class="btn" href="https://github.com/StartupCow/StartupCow"
-           target="_blank" rel="noopener">GitHub ↗</a>
-        <div class="details">
-          A produtividade bovina é uma ciência em desenvolvimento.
+        <div class="terminal">
+            <div class="terminal-bar">
+                <span class="dot"></span>
+                <span class="dot"></span>
+                <span class="dot"></span>
+                <span style="margin-left:8px">pixelcat@personal: ~</span>
+            </div>
+
+            <div class="terminal-content" id="terminal-content">
+                <div id="terminal-output" class="terminal-output"></div>
+
+                <div class="terminal-input-row" id="terminal-input-row">
+                    <span class="prompt" id="terminal-prompt">pixelcat@dev:~$</span>
+                    <input
+                        id="terminal-input"
+                        class="terminal-input"
+                        type="text"
+                        autocomplete="off"
+                        autocapitalize="off"
+                        spellcheck="false"
+                        placeholder="digite help"
+                        aria-label="Comando do terminal"
+                    >
+                </div>
+
+                <div class="terminal-game" id="terminal-game" hidden>
+                    <div class="game-toolbar">
+                        <span>DOOM · DOS.Zone</span>
+                        <button class="game-exit" id="game-exit" type="button">Sair do jogo ×</button>
+                    </div>
+
+                    <iframe
+                        class="game-frame"
+                        id="game-frame"
+                        title="DOOM"
+                        allow="fullscreen; autoplay"
+                        allowfullscreen
+                        loading="lazy"
+                    ></iframe>
+
+                    <div class="terminal-note">
+                        O jogo é carregado por um serviço externo.
+                    </div>
+                </div>
+            </div>
         </div>
-      </article>
+    </div>
+</header>
 
-      <article class="card">
-        <small>THEMOOPROJECT</small>
-        <h3>📺 MooTube</h3>
-        <p>Uma interface própria para trabalhar com
-        downloads de mídia usando yt-dlp.</p>
-        <a class="btn" href="https://github.com/themooproject/MooTube"
-           target="_blank" rel="noopener">GitHub ↗</a>
-        <div class="details">
-          A televisão das vacas. Não pergunte como chegamos aqui.
+<main class="container">
+
+    <section id="projetos">
+        <div class="section-heading">
+            <small>01 / Portfolio</small>
+            <h2>Projetos</h2>
+            <p>Algumas das coisas que já saíram da minha cabeça e foram parar no código.</p>
         </div>
-      </article>
 
-      <article class="card">
-        <small>THEMOOPROJECT</small>
-        <h3>🐄 MooPet</h3>
-        <p>Uma vaca de estimação que vive na área de trabalho.</p>
-        <a class="btn" href="https://github.com/themooproject/MooPet"
-           target="_blank" rel="noopener">GitHub ↗</a>
-        <div class="details">
-          Ela não paga aluguel, mas ocupa espaço na tela.
+        <div class="project-grid">
+
+            <article class="project">
+                <div class="project-top">
+                    <span class="project-icon">🐮</span>
+                    <span class="project-type">Desktop · Python</span>
+                </div>
+                <h3>StartupCow</h3>
+                <p>Uma vaca em formato de overlay que aparece na área de trabalho do computador. Porque todo computador merece uma vaca.</p>
+                <div class="project-footer">
+                    <div class="tags">
+                        <span class="tag">Python</span>
+                        <span class="tag">PyQt5</span>
+                    </div>
+                    <a class="project-link" href="https://github.com/StartupCow/StartupCow" target="_blank" rel="noopener">Repositório ↗</a>
+                </div>
+            </article>
+
+            <article class="project">
+                <div class="project-top">
+                    <span class="project-icon">⚙️</span>
+                    <span class="project-type">CLI · Python</span>
+                </div>
+                <h3>Replay</h3>
+                <p>Uma ferramenta de linha de comando para reconstruir a estrutura de projetos a partir de um arquivo .rpl.</p>
+                <div class="project-footer">
+                    <div class="tags">
+                        <span class="tag">Python</span>
+                        <span class="tag">CLI</span>
+                    </div>
+                    <a class="project-link" href="https://github.com/pixelcatBR/replay/" target="_blank" rel="noopener">Repositório ↗</a>
+                </div>
+            </article>
+
+            <article class="project">
+                <div class="project-top">
+                    <span class="project-icon">🎥</span>
+                    <span class="project-type">Docker · Web</span>
+                </div>
+                <h3>MooTube</h3>
+                <p>Uma ferramenta baseada em Docker que simplifica o uso do yt-dlp para baixar vídeos do YouTube.</p>
+                <div class="project-footer">
+                    <div class="tags">
+                        <span class="tag">Python</span>
+                        <span class="tag">Docker</span>
+                    </div>
+                    <a class="project-link" href="https://github.com/themooproject/MooTube" target="_blank" rel="noopener">Repositório ↗</a>
+                </div>
+            </article>
+
+            <article class="project">
+                <div class="project-top">
+                    <span class="project-icon">🐮</span>
+                    <span class="project-type">Desktop · Python</span>
+                </div>
+                <h3>MooPet</h3>
+                <p>Uma vaca Desktop Pet que caminha pela tela e interage com o usuário.</p>
+                <div class="project-footer">
+                    <div class="tags">
+                        <span class="tag">Python</span>
+                        <span class="tag">Tkinter</span>
+                    </div>
+                    <a class="project-link" href="https://github.com/themooproject/MooPet" target="_blank" rel="noopener">Repositório ↗</a>
+                </div>
+            </article>
+
         </div>
-      </article>
+    </section>
 
-      <article class="card">
-        <small>PERSONAL PROJECT</small>
-        <h3>▶ Replay</h3>
-        <p>Uma ferramenta CLI para trabalhar com
-        backups estruturais.</p>
-        <a class="btn" href="https://github.com/pixelcatBR/replay"
-           target="_blank" rel="noopener">GitHub ↗</a>
-        <div class="details">
-          Repetir não é necessariamente um erro.
+    <section id="experimentos">
+        <div class="section-heading">
+            <small>02 / Playground</small>
+            <h2>Experimentos & interesses</h2>
+            <p>Nem tudo precisa virar um grande projeto. Algumas coisas são interessantes só por serem experimentos.</p>
         </div>
-      </article>
 
-      <article class="card">
-        <small>EDUCATION / WEB</small>
-        <h3>🌎 GeoSphere</h3>
-        <p>Uma experiência interativa em 3D
-        sobre a história da Terra.</p>
-        <div class="details">
-          Nosso planeta tem uma história bem maior que a página.
+        <div class="experiment-grid">
+
+            <article class="experiment">
+                <span>🐧</span>
+                <h3>Linux & sistemas</h3>
+                <p>Distribuições, ambientes gráficos, servidores e experiências com sistemas operacionais.</p>
+            </article>
+
+            <article class="experiment">
+                <span>🔩</span>
+                <h3>Hardware & maker</h3>
+                <p>Pequenos projetos físicos, impressão 3D, eletrônica e reaproveitamento de equipamentos.</p>
+            </article>
+
+            <article class="experiment">
+                <span>💻</span>
+                <h3>Software experimental</h3>
+                <p>Ferramentas, automações, interfaces diferentes e ideias que merecem sair do papel.</p>
+            </article>
+
         </div>
-      </article>
+    </section>
 
-    </div>
-  </div>
-</section>
+    <section id="sobre">
+        <div class="section-heading">
+            <small>03 / About</small>
+            <h2>Sobre mim</h2>
+        </div>
 
-<section id="experimentos">
-  <div class="container">
-    <h2 class="section-title">Laboratório</h2>
-    <p class="section-description">
-      Interesses, experiências e ideias em movimento.
-    </p>
+        <div class="about">
+            <div class="about-text">
+                <p>
+                    Oi! Sou o <strong>pixelcatBR</strong>, desenvolvedor
+                    independente interessado em programação, sistemas,
+                    infraestrutura e criação de ferramentas.
+                </p>
 
-    <div class="experiments">
-      <button class="experiment"
-        data-message="Nem todo computador antigo merece virar sucata.">
-        <span>💾</span>
-        <b>Retrocomputação</b>
-        <p>Sistemas antigos, Linux e experiências.</p>
-      </button>
+                <p>
+                    Gosto de aprender construindo. Minhas ideias vão de
+                    pequenas ferramentas em Python a projetos web,
+                    experiências com Linux e softwares com propostas
+                    um pouco fora do comum.
+                </p>
 
-      <button class="experiment"
-        data-message="Às vezes uma ideia estranha é a melhor justificativa para programar.">
-        <span>🧪</span>
-        <b>Experimentação</b>
-        <p>Software, ferramentas e protótipos.</p>
-      </button>
+                <p>
+                    Não acho que todo software precise ser sério,
+                    corporativo ou resolver um problema gigantesco.
+                    Às vezes, uma ideia divertida já é um bom motivo
+                    para criar alguma coisa.
+                </p>
+            </div>
 
-      <button class="experiment"
-        data-message="O próximo objeto impresso talvez resolva um problema que ainda não existe.">
-        <span>🖨️</span>
-        <b>Maker</b>
-        <p>Hardware, impressão 3D e projetos físicos.</p>
-      </button>
-    </div>
-  </div>
-</section>
+            <aside class="info-box">
+                <h3>Minha bancada</h3>
+                <div class="info-line"><span>Linguagens</span><span>Python · JS</span></div>
+                <div class="info-line"><span>Web</span><span>HTML · CSS · Flask</span></div>
+                <div class="info-line"><span>Ambiente</span><span>Linux</span></div>
+                <div class="info-line"><span>Ferramentas</span><span>Git · Docker</span></div>
+                <div class="info-line"><span>Abordagem</span><span>Experimentação</span></div>
+            </aside>
+        </div>
+    </section>
 
-<section id="sobre">
-  <div class="container">
-    <h2 class="section-title">Sobre</h2>
-    <div class="about-box">
-      <p>
-        Sou um desenvolvedor independente que gosta de explorar
-        tecnologia construindo coisas.
-      </p>
-      <p>
-        Tenho interesse em Python, sistemas, Linux,
-        automação, interfaces e projetos experimentais.
-      </p>
-      <p>
-        Nem tudo precisa ser uma startup.
-        Às vezes, uma ideia absurda merece virar software.
-      </p>
-    </div>
+    <section id="contato">
+        <div class="contact-box">
+            <h2>Vamos conversar?</h2>
+            <p>Quer conhecer meus projetos, sugerir alguma coisa ou simplesmente entrar em contato?</p>
 
-    <h3 style="margin-top:30px">Tecnologias e ferramentas</h3>
-    <div class="tags">
-      <span class="tag">Python</span>
-      <span class="tag">Flask</span>
-      <span class="tag">HTML</span>
-      <span class="tag">JavaScript</span>
-      <span class="tag">Linux</span>
-      <span class="tag">Git</span>
-      <span class="tag">Docker</span>
-      <span class="tag">Shell</span>
-    </div>
-  </div>
-</section>
-
-<section id="contato">
-  <div class="container">
-    <h2 class="section-title">Contato</h2>
-    <p class="section-description">
-      Quer conhecer meus projetos ou conversar sobre tecnologia?
-    </p>
-    <div class="buttons">
-      <a class="btn primary" href="https://github.com/pixelcatBR"
-         target="_blank" rel="noopener">GitHub ↗</a>
-      <a class="btn" href="mailto:pixelcatBR@protonmail.com">
-        E-mail
-      </a>
-    </div>
-  </div>
-</section>
+            <div class="contact-links">
+                <a class="button primary" href="https://github.com/pixelcatBR" target="_blank" rel="noopener">🐱 GitHub ↗</a>
+                <a class="button" href="mailto:pixelCatBR@protonmail.com">✉️ E-mail</a>
+            </div>
+        </div>
+    </section>
 
 </main>
 
 <footer>
-  © 2026 <span id="footer-secret">PixelCatBR</span> —
-  feito com curiosidade e código.
-  <br>
-  <span id="footer-hint">Algumas coisas não estão documentadas.</span>
+    <div class="container footer-inner">
+        <span>© 2026 pixelcatBR</span>
+        <span>Feito com guaraná e código. 🥤</span>
+    </div>
 </footer>
 
-<!-- DOOM -->
-
-<div id="doom-window">
-  <button id="doom-close">FECHAR DOOM ×</button>
-  <iframe title="DOOM"
-    src="https://js-dos.com/games/doom.exe.html"
-    allowfullscreen>
-  </iframe>
-</div>
-
-<!-- MENSAGENS SECRETAS -->
-
-<div id="secret-modal">
-  <div class="modal-content">
-    <h2 id="modal-title">Segredo encontrado!</h2>
-    <p id="modal-text"></p>
-    <button class="btn primary" id="modal-close">
-      Continuar explorando
-    </button>
-  </div>
-</div>
-
-<div id="toast"></div>
-
 <script>
-(() => {
-  const $ = id => document.getElementById(id);
+(function () {
+    "use strict";
 
-  const screen = $("terminal-screen");
-  const input = $("terminal-input");
-  const prompt = $("terminal-prompt");
-  const doom = $("doom-window");
+    var output = document.getElementById("terminal-output");
+    var input = document.getElementById("terminal-input");
+    var inputRow = document.getElementById("terminal-input-row");
+    var promptElement = document.getElementById("terminal-prompt");
+    var terminalContent = document.getElementById("terminal-content");
+    var gameElement = document.getElementById("terminal-game");
+    var gameFrame = document.getElementById("game-frame");
+    var gameExit = document.getElementById("game-exit");
 
-  let currentPath = [];
-  let matrixMode = false;
-  let retroMode = false;
-  let toastTimer;
-  let logoClicks = 0;
-  let footerClicks = 0;
-  let discovered = new Set();
-
-  // Sistema de arquivos virtual
-  const fs = {
-    "about.txt": "PixelCatBR\nIndependent developer.\nBuilding weird things.",
-    "contact.txt": "GitHub: github.com/pixelcatBR\nEmail: pixelcatBR@protonmail.com",
-    "secret.txt": "Você encontrou um arquivo secreto. 🐈",
-    "projects": {
-      "BenchMoo": {
-        "README.txt": "A benchmark powered by cows."
-      },
-      "StartupCow": {
-        "README.txt": "Cow-powered startup experience."
-      },
-      "MooTube": {
-        "README.txt": "A cow's media toolbox."
-      },
-      "MooPet": {
-        "README.txt": "A desktop cow companion."
-      },
-      "Replay": {
-        "README.txt": "Structural backup CLI tool."
-      },
-      "GeoSphere": {
-        "README.txt": "The history of Earth in 3D."
-      }
-    },
-    "experiments": {
-      "ideas.txt": "Ideas are experiments waiting to happen.",
-      "hardware.txt": "Old computers, Linux and maker projects."
-    },
-    "secrets": {
-      "moo.txt": "MOOOOOOOOOOOO! 🐄",
-      "easter-eggs.txt": "There are more secrets than you think."
-    }
-  };
-
-  function getDir() {
-    let dir = fs;
-
-    for (const part of currentPath) {
-      if (!dir || typeof dir[part] !== "object") return null;
-      dir = dir[part];
+    if (!output || !input || !inputRow || !promptElement ||
+        !terminalContent || !gameElement || !gameFrame || !gameExit) {
+        console.error("Terminal: elementos HTML não encontrados.");
+        return;
     }
 
-    return dir;
-  }
+    var currentPath = "~";
+    var commandHistory = [];
+    var historyIndex = 0;
+    var createdFiles = {};
+    var createdDirs = [];
 
-  function pathString() {
-    return currentPath.length
-      ? "~/" + currentPath.join("/")
-      : "~";
-  }
-
-  function updatePrompt() {
-    prompt.textContent = "pixelcat@personal:" + pathString() + "$";
-  }
-
-  function print(text, type = "") {
-    const line = document.createElement("div");
-    line.className = "terminal-output " + type;
-    line.textContent = text;
-    screen.appendChild(line);
-    screen.scrollTop = screen.scrollHeight;
-  }
-
-  function notify(message) {
-    const toast = $("toast");
-    toast.textContent = message;
-    toast.classList.add("show");
-    clearTimeout(toastTimer);
-    toastTimer = setTimeout(() => toast.classList.remove("show"), 2600);
-  }
-
-  function secret(title, message) {
-    $("modal-title").textContent = title;
-    $("modal-text").textContent = message;
-    $("secret-modal").classList.add("open");
-  }
-
-  function resolvePath(path) {
-    let parts = path.startsWith("/")
-      ? []
-      : [...currentPath];
-
-    const items = path.split("/").filter(Boolean);
-
-    for (const item of items) {
-      if (item === ".") continue;
-      if (item === "..") parts.pop();
-      else if (item === "~") parts = [];
-      else parts.push(item);
-    }
-
-    let dir = fs;
-
-    for (const part of parts) {
-      if (!dir || typeof dir[part] !== "object") return null;
-      dir = dir[part];
-    }
-
-    return { parts, dir };
-  }
-
-  function findItem(path) {
-    const bits = path.split("/");
-    const name = bits.pop();
-    const parent = bits.length ? resolvePath(bits.join("/")) : {
-      dir: getDir()
+    var filesystem = {
+        "~": {
+            type: "dir",
+            children: ["projects", "experiments", "about.txt", "README.md"]
+        },
+        "~/projects": {
+            type: "dir",
+            children: ["StartupCow", "Replay", "MooTube", "MooPet"]
+        },
+        "~/projects/StartupCow": {
+            type: "dir",
+            children: ["README.md"]
+        },
+        "~/projects/Replay": {
+            type: "dir",
+            children: ["README.md"]
+        },
+        "~/projects/MooTube": {
+            type: "dir",
+            children: ["README.md"]
+        },
+        "~/projects/MooPet": {
+            type: "dir",
+            children: ["README.md"]
+        },
+        "~/experiments": {
+            type: "dir",
+            children: ["linux.txt", "hardware.txt"]
+        }
     };
 
-    if (!parent) return null;
+    var files = {
+        "~/about.txt":
+            "PixelCatBR\nIndependent developer.\nBuilding projects and experimenting with code.",
 
-    return {
-      parent: parent.dir,
-      name,
-      value: parent.dir[name]
+        "~/README.md":
+            "# PixelCatBR\nPersonal project hub.\n\nMade with curiosity and code.",
+
+        "~/projects/StartupCow/README.md":
+            "StartupCow\nA cow on your desktop. Because every computer deserves a cow.",
+
+        "~/projects/Replay/README.md":
+            "Replay\nA command-line tool for reconstructing project structures from .rpl files.",
+
+        "~/projects/MooTube/README.md":
+            "MooTube\nA web interface for yt-dlp powered by Docker.",
+
+        "~/projects/MooPet/README.md":
+            "MooPet\nA desktop pet cow that walks around your screen.",
+
+        "~/experiments/linux.txt":
+            "Linux, desktop environments, distributions and servers.",
+
+        "~/experiments/hardware.txt":
+            "Hardware experiments, 3D printing and electronics."
     };
-  }
 
-  function tokenize(str) {
-    return str.match(/"[^"]*"|'[^']*'|\S+/g)
-      ?.map(x => x.replace(/^["']|["']$/g, "")) || [];
-  }
+    function print(text, className) {
+        var line = document.createElement("div");
+        line.className = "terminal-line";
 
-  function execute(raw) {
-    const args = tokenize(raw);
-    const cmd = args.shift();
-
-    if (!cmd) return;
-
-    switch (cmd) {
-      case "help":
-        print(
-`Comandos disponíveis:
-
-ls [caminho]       Lista arquivos
-cd [diretório]     Navega entre diretórios
-pwd                Mostra o caminho atual
-cat [arquivo]      Lê arquivos
-echo [texto]       Imprime texto
-mkdir [nome]       Cria diretório virtual
-touch [arquivo]    Cria arquivo virtual
-whoami             Mostra o usuário
-date               Mostra data e hora
-uname              Informações do sistema
-clear              Limpa a tela
-neofetch           Informações do PixelCatBR
-
-Comandos especiais:
-projects           Lista os projetos
-moo                Surpresa bovina
-matrix             Alterna efeito Matrix
-theme              Alterna tema retrô
-doom               Abre DOOM
-secret             Procura um segredo`
-        );
-        break;
-
-      case "ls": {
-        const target = args[0]
-          ? resolvePath(args[0])
-          : { dir: getDir() };
-
-        if (!target) {
-          print("ls: caminho não encontrado", "terminal-error");
-          break;
+        if (className) {
+            line.classList.add(className);
         }
 
-        const dir = target.dir;
-
-        print(Object.keys(dir).map(name =>
-          typeof dir[name] === "object" ? name + "/" : name
-        ).join("    "), "terminal-blue");
-        break;
-      }
-
-      case "pwd":
-        print("/home/pixelcat/" + currentPath.join("/"));
-        break;
-
-      case "cd": {
-        const destination = args[0] || "~";
-        const result = resolvePath(destination);
-
-        if (!result) {
-          print("cd: diretório não encontrado", "terminal-error");
-        } else {
-          currentPath = result.parts;
-          updatePrompt();
-        }
-        break;
-      }
-
-      case "cat": {
-        if (!args[0]) {
-          print("cat: informe um arquivo", "terminal-error");
-          break;
-        }
-
-        const item = findItem(args[0]);
-
-        
-if (!item || item.value === undefined) {
-  print("cat: arquivo não encontrado", "terminal-error");
-} else if (typeof item.value === "object") {
-  print("cat: é um diretório", "terminal-error");
-} else {
-  print(item.value);
-}
-break;
-}
-
-case "echo":
-  print(args.join(" "));
-  break;
-
-case "mkdir": {
-  const name = args[0];
-
-  if (!name) {
-    print("mkdir: informe um nome", "terminal-error");
-    break;
-  }
-
-  const dir = getDir();
-
-  if (dir[name] !== undefined) {
-    print("mkdir: já existe", "terminal-error");
-  } else {
-    dir[name] = {};
-    print("Diretório criado: " + name, "terminal-green");
-  }
-  break;
-}
-
-case "touch": {
-  const name = args[0];
-
-  if (!name) {
-    print("touch: informe um nome", "terminal-error");
-    break;
-  }
-
-  const dir = getDir();
-
-  if (dir[name] === undefined) {
-    dir[name] = "";
-  }
-
-  print("Arquivo criado: " + name, "terminal-green");
-  break;
-}
-
-case "whoami":
-  print("pixelcat");
-  break;
-
-case "date":
-  print(new Date().toString());
-  break;
-
-case "uname":
-  print("PixelCatOS 1.0.0 browser x86_64 JavaScript");
-  break;
-
-case "clear":
-  screen.innerHTML = "";
-  break;
-
-case "neofetch":
-  print(
-`       /\\_/\\\\
-      ( o.o )
-       > ^ <
-
-       PixelCatBR
-       ----------
-       OS: PixelCatOS
-       Host: GitHub Pages
-       Shell: MooShell
-       Projects: 6
-       Theme: ${retroMode ? "Retro" : "Dark"}
-       Mood: Curious`
-  );
-  break;
-
-case "projects":
-  print("BenchMoo  StartupCow  MooTube  MooPet  Replay  GeoSphere");
-  break;
-
-case "moo":
-  print("MOOOOOOOOOOOOOOOO! 🐄", "terminal-green");
-  notify("Atividade bovina detectada.");
-  break;
-
-case "matrix":
-  matrixMode = !matrixMode;
-  document.body.classList.toggle("matrix", matrixMode);
-  print("Matrix mode: " + (matrixMode ? "ON" : "OFF"));
-  break;
-
-case "theme":
-  retroMode = !retroMode;
-  document.body.classList.toggle("retro", retroMode);
-  print("Tema retrô: " + (retroMode ? "ON" : "OFF"));
-  break;
-
-case "doom":
-  print("Iniciando DOOM...");
-  doom.style.display = "block";
-  break;
-
-case "secret":
-  print("Procurando segredos...");
-  secret("Arquivo secreto", "A curiosidade é uma funcionalidade. 🐈");
-  break;
-
-case "sudo":
-  if (args[0] === "moo") {
-    print("MOOOOOOOO! Você tem privilégios bovinos.", "terminal-green");
-  } else {
-    print("sudo: permissão negada. Você não é root.", "terminal-error");
-  }
-  break;
-
-case "exit":
-  print("Não existe sessão para encerrar. O terminal é parte do site.");
-  break;
-
-default:
-  print(cmd + ": comando não encontrado. Digite help.", "terminal-error");
-}
-}
-
-input.addEventListener("keydown", event => {
-  if (event.key !== "Enter") return;
-
-  const command = input.value.trim();
-  input.value = "";
-
-  if (!command) return;
-
-  print(prompt.textContent + " " + command, "terminal-muted");
-  execute(command);
-  screen.scrollTop = screen.scrollHeight;
-});
-
-// Foco ao clicar no terminal
-$("terminal-screen").addEventListener("click", () => input.focus());
-
-// DOOM
-$("doom-close").onclick = () => {
-  doom.style.display = "none";
-  doom.querySelector("iframe").src =
-    "https://js-dos.com/games/doom.exe.html";
-};
-
-// MODAL
-$("modal-close").onclick = () =>
-  $("secret-modal").classList.remove("open");
-
-// Logo: cinco cliques
-$("logo").addEventListener("click", () => {
-  logoClicks++;
-
-  if (logoClicks === 1) notify("Você clicou no logo...");
-
-  if (logoClicks >= 5) {
-    logoClicks = 0;
-    secret("PixelCatBR", "Você encontrou o gato escondido. 🐈");
-  }
-});
-
-// Cards: revelam detalhes
-document.querySelectorAll(".card").forEach(card => {
-  card.addEventListener("click", event => {
-    if (event.target.closest("a")) return;
-
-    card.classList.toggle("expanded");
-
-    if (!discovered.has(card.querySelector("h3").textContent)) {
-      discovered.add(card.querySelector("h3").textContent);
-      notify("Curiosidade desbloqueada!");
+        line.textContent = String(text);
+        output.appendChild(line);
+        terminalContent.scrollTop = terminalContent.scrollHeight;
     }
-  });
-});
 
-// Experimentos
-document.querySelectorAll(".experiment").forEach(button => {
-  button.addEventListener("click", () => {
-    secret(
-      button.querySelector("b").textContent,
-      button.dataset.message
-    );
-  });
-});
-
-// Rodapé
-$("footer-secret").addEventListener("click", () => {
-  footerClicks++;
-
-  if (footerClicks >= 3) {
-    footerClicks = 0;
-    secret("Créditos secretos", "Obrigado por explorar o PixelCatBR!");
-  } else {
-    notify("Hmm... será que tem algo aqui?");
-  }
-});
-
-$("footer-hint").onclick = () =>
-  notify("Dica: experimente explorar o terminal.");
-
-// Konami Code
-const sequence = [
-  "ArrowUp", "ArrowUp",
-  "ArrowDown", "ArrowDown",
-  "ArrowLeft", "ArrowRight",
-  "ArrowLeft", "ArrowRight",
-  "b", "a"
-];
-
-let sequenceIndex = 0;
-
-document.addEventListener("keydown", event => {
-  if (event.target === input) return;
-
-  if (event.key === sequence[sequenceIndex]) {
-    sequenceIndex++;
-
-    if (sequenceIndex === sequence.length) {
-      sequenceIndex = 0;
-
-      secret(
-        "Código secreto desbloqueado!",
-        "Konami Code encontrado. Você realmente explora tudo."
-      );
-
-      retroMode = !retroMode;
-      document.body.classList.toggle("retro", retroMode);
+    function printHTML(html) {
+        var line = document.createElement("div");
+        line.className = "terminal-line";
+        line.innerHTML = html;
+        output.appendChild(line);
+        terminalContent.scrollTop = terminalContent.scrollHeight;
     }
-  } else {
-    sequenceIndex = 0;
-  }
 
-  if (event.key === "Escape") {
-    doom.style.display = "none";
-    $("secret-modal").classList.remove("open");
-  }
-});
+    function printPrompt(command) {
+        var line = document.createElement("div");
+        line.className = "terminal-line";
 
-updatePrompt();
+        var prompt = document.createElement("span");
+        prompt.className = "prompt";
+        prompt.textContent = "pixelcat@dev:" + currentPath + "$ ";
 
+        var text = document.createElement("span");
+        text.className = "command";
+        text.textContent = command;
+
+        line.appendChild(prompt);
+        line.appendChild(text);
+        output.appendChild(line);
+    }
+
+    function updatePrompt() {
+        promptElement.textContent = "pixelcat@dev:" + currentPath + "$";
+    }
+
+    function normalizePath(path) {
+        if (!path || path === "~") return "~";
+
+        var parts = path.startsWith("/")
+            ? path.split("/")
+            : (currentPath + "/" + path).split("/");
+
+        var result = [];
+
+        parts.forEach(function (part) {
+            if (!part || part === "." || part === "~") return;
+
+            if (part === "..") {
+                result.pop();
+            } else {
+                result.push(part);
+            }
+        });
+
+        return "~" + (result.length ? "/" + result.join("/") : "");
+    }
+
+    function findItem(path) {
+        var normalized = normalizePath(path);
+
+        if (filesystem[normalized]) {
+            return filesystem[normalized];
+        }
+
+        if (createdDirs.indexOf(normalized) !== -1) {
+            return { type: "dir", children: [] };
+        }
+
+        if (files[normalized] !== undefined) {
+            return { type: "file", value: files[normalized] };
+        }
+
+        if (createdFiles[normalized] !== undefined) {
+            return { type: "file", value: createdFiles[normalized] };
+        }
+
+        return null;
+    }
+
+    function getChildren(path) {
+        var item = findItem(path);
+        if (!item || item.type !== "dir") return [];
+
+        var children = item.children ? item.children.slice() : [];
+        var prefix = path === "~" ? "~/" : path + "/";
+
+        createdDirs.forEach(function (dir) {
+            if (dir.startsWith(prefix)) {
+                var name = dir.slice(prefix.length);
+                if (name && !name.includes("/") && children.indexOf(name) === -1) {
+                    children.push(name);
+                }
+            }
+        });
+
+        Object.keys(createdFiles).forEach(function (file) {
+            if (file.startsWith(prefix)) {
+                var name = file.slice(prefix.length);
+                if (name && !name.includes("/") && children.indexOf(name) === -1) {
+                    children.push(name);
+                }
+            }
+        });
+
+        return children.sort();
+    }
+
+    function showHistory() {
+        commandHistory.forEach(function (cmd, index) {
+            print((index + 1) + "  " + cmd);
+        });
+    }
+
+    function showTree(path, prefix) {
+        var children = getChildren(path);
+
+        children.forEach(function (name, index) {
+            var last = index === children.length - 1;
+            var itemPath = path === "~" ? "~/" + name : path + "/" + name;
+            var item = findItem(itemPath);
+
+            print(prefix + (last ? "└── " : "├── ") + name +
+                (item && item.type === "dir" ? "/" : ""));
+
+            if (item && item.type === "dir") {
+                showTree(itemPath, prefix + (last ? "    " : "│   "));
+            }
+        });
+    }
+
+    function startDoom() {
+        inputRow.hidden = true;
+        gameElement.hidden = false;
+
+        gameFrame.src =
+            "https://dos.zone/player/?bundleUrl=" +
+            encodeURIComponent("https://cdn.dos.zone/custom/dos/doom.jsdos") +
+            "&anonymous=1";
+
+        terminalContent.scrollTop = terminalContent.scrollHeight;
+    }
+
+    function stopDoom() {
+        gameFrame.src = "";
+        gameElement.hidden = true;
+        inputRow.hidden = false;
+        input.focus();
+    }
+
+    gameExit.addEventListener("click", stopDoom);
+
+    function execute(rawCommand) {
+        var commandText = rawCommand.trim();
+        if (!commandText) return;
+
+        printPrompt(commandText);
+
+        commandHistory.push(commandText);
+        historyIndex = commandHistory.length;
+
+        var args = commandText.match(/"[^"]*"|'[^']*'|\S+/g) || [];
+        args = args.map(function (arg) {
+            return arg.replace(/^["']|["']$/g, "");
+        });
+
+        var firstArg = args.shift();
+        var command = firstArg ? firstArg.toLowerCase() : "";
+
+        switch (command) {
+            case "help":
+                print("Comandos disponíveis:");
+                print("  help       - mostra esta lista");
+                print("  ls         - lista arquivos e diretórios");
+                print("  cd         - muda de diretório");
+                print("  pwd        - mostra o diretório atual");
+                print("  cat        - exibe o conteúdo de um arquivo");
+                print("  echo       - imprime um texto");
+                print("  mkdir      - cria um diretório");
+                print("  touch      - cria um arquivo");
+                print("  tree       - mostra a estrutura de diretórios");
+                print("  whoami     - mostra o usuário");
+                print("  date       - mostra a data atual");
+                print("  uname      - informações do sistema");
+                print("  history    - histórico de comandos");
+                print("  clear      - limpa o terminal");
+                print("  neofetch   - informações do PixelCatBR");
+                print("  projects   - lista os projetos");
+                print("  moo        - 🐮");
+                print("  matrix     - efeito Matrix");
+                print("  doom       - abre DOOM");
+                print("  exit       - fecha o jogo ou volta ao início");
+                break;
+
+            case "ls": {
+                var target = args[0] ? normalizePath(args[0]) : currentPath;
+                var item = findItem(target);
+
+                if (!item) {
+                    print("ls: cannot access '" + args[0] + "': No such file or directory");
+                    break;
+                }
+
+                if (item.type === "file") {
+                    print(target.split("/").pop());
+                    break;
+                }
+
+                var children = getChildren(target);
+                print(children.length ? children.join("   ") : "(diretório vazio)");
+                break;
+            }
+
+            case "cd": {
+                var destination = args[0] || "~";
+                var newPath = normalizePath(destination);
+                var destinationItem = findItem(newPath);
+
+                if (!destinationItem || destinationItem.type !== "dir") {
+                    print("cd: " + destination + ": diretório não encontrado");
+                } else {
+                    currentPath = newPath;
+                    updatePrompt();
+                }
+                break;
+            }
+
+            case "pwd":
+                print("/home/pixelcat" + (currentPath === "~" ? "" : currentPath.slice(1)));
+                break;
+
+            case "cat": {
+                if (!args[0]) {
+                    print("cat: informe um arquivo");
+                    break;
+                }
+
+                var filePath = normalizePath(args[0]);
+                var fileItem = findItem(filePath);
+
+                if (!fileItem) {
+                    print("cat: " + args[0] + ": arquivo não encontrado");
+                } else if (fileItem.type === "dir") {
+                    print("cat: " + args[0] + ": é um diretório");
+                } else {
+                    print(fileItem.value);
+                }
+                break;
+            }
+
+            case "echo":
+                print(args.join(" "));
+                break;
+
+            case "mkdir": {
+                if (!args[0]) {
+                    print("mkdir: informe o nome do diretório");
+                    break;
+                }
+
+                var dirPath = normalizePath(args[0]);
+
+                if (findItem(dirPath)) {
+                    print("mkdir: não foi possível criar: já existe");
+                } else {
+                    createdDirs.push(dirPath);
+                    print("Diretório criado: " + args[0]);
+                }
+                break;
+            }
+
+            case "touch": {
+                if (!args[0]) {
+                    print("touch: informe o nome do arquivo");
+                    break;
+                }
+
+                var newFile = normalizePath(args[0]);
+
+                if (findItem(newFile)) {
+                    print("touch: arquivo já existe");
+                } else {
+                    createdFiles[newFile] = "";
+                    print("Arquivo criado: " + args[0]);
+                }
+                break;
+            }
+
+            case "tree":
+                print(".");
+                showTree(currentPath, "");
+                break;
+
+            case "whoami":
+                print("pixelcat");
+                break;
+
+            case "date":
+                print(new Date().toString());
+                break;
+
+            case "uname":
+                print(args[0] === "-a"
+                    ? "PixelCatOS 2026 browser x86_64 JavaScript"
+                    : "PixelCatOS");
+                break;
+
+            case "history":
+                showHistory();
+                break;
+
+            case "clear":
+                output.innerHTML = "";
+                break;
+
+            case "neofetch":
+                printHTML(
+                    '<span style="color:#65b8ff">      /\\_/\\\\</span>   pixelcat@dev' +
+                    '<br><span style="color:#65b8ff">     ( o.o )</span>   ----------------' +
+                    '<br><span style="color:#65b8ff">      > ^ <</span>   OS: PixelCatOS' +
+                    '<br>                 Host: GitHub Pages' +
+                    '<br>                 Shell: MooShell' +
+                    '<br>                 Language: JavaScript' +
+                    '<br>                 Mood: Experimental'
+                );
+                break;
+
+            case "projects":
+                print("Projetos:");
+                print("StartupCow  - Desktop cow overlay");
+                print("Replay      - CLI project reconstruction");
+                print("MooTube     - YouTube download interface");
+                print("MooPet      - Desktop pet cow");
+                break;
+
+            case "moo":
+                print("MOOOOOOOOOOOO! 🐮");
+                break;
+
+            case "sudo":
+                if (args[0] === "moo") {
+                    print("[sudo] A vaca agora é administradora.");
+                    print("MOOOOOOOOOOOO! 🐮");
+                } else {
+                    print("sudo: acesso administrativo indisponível.");
+                }
+                break;
+
+            case "matrix":
+                print("Wake up, PixelCat...");
+                print("The code has you.");
+                print("Follow the white rabbit. 🐇");
+                break;
+
+            case "doom":
+                print("Iniciando DOOM...");
+                startDoom();
+                break;
+
+            case "exit":
+                if (!gameElement.hidden) {
+                    stopDoom();
+                } else {
+                    print("Você já está no terminal principal.");
+                }
+                break;
+
+            default:
+                print(command + ": comando não encontrado. Digite 'help'.");
+        }
+
+        terminalContent.scrollTop = terminalContent.scrollHeight;
+    }
+
+    input.addEventListener("keydown", function (event) {
+        if (event.key === "Enter") {
+            var command = input.value;
+            input.value = "";
+            execute(command);
+        }
+
+        if (event.key === "ArrowUp") {
+            event.preventDefault();
+
+            if (historyIndex > 0) {
+                historyIndex--;
+                input.value = commandHistory[historyIndex];
+            }
+        }
+
+        if (event.key === "ArrowDown") {
+            event.preventDefault();
+
+            if (historyIndex < commandHistory.length - 1) {
+                historyIndex++;
+                input.value = commandHistory[historyIndex];
+            } else {
+                historyIndex = commandHistory.length;
+                input.value = "";
+            }
+        }
+    });
+
+    terminalContent.addEventListener("click", function () {
+        if (gameElement.hidden) {
+            input.focus();
+        }
+    });
+
+    print("PixelCatOS [Version 1.0]");
+    print("Digite 'help' para ver os comandos disponíveis.");
+    print("");
+    updatePrompt();
 })();
 </script>
-
 </body>
 </html>
