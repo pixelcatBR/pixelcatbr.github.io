@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
@@ -457,6 +456,62 @@ section {
     color: var(--muted);
 }
 
+/* THE MOO PROJECT */
+
+.moo-project {
+    position: relative;
+    overflow: hidden;
+}
+
+.moo-project::before {
+    content: "";
+    position: absolute;
+    top: -80px;
+    right: -80px;
+    width: 280px;
+    height: 280px;
+    background: radial-gradient(circle, #65b8ff22 0%, transparent 70%);
+    pointer-events: none;
+}
+
+.moo-project .section-heading,
+.moo-project .moo-project-link {
+    position: relative;
+}
+
+.moo-project .section-heading p {
+    max-width: 650px;
+}
+
+.moo-project-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 16px;
+    background: #65b8ff12;
+    border: 1px solid #65b8ff35;
+    border-radius: 8px;
+    color: var(--blue);
+    font-size: .9rem;
+    font-weight: 700;
+    transition: .2s;
+}
+
+.moo-project-link:hover {
+    background: #65b8ff20;
+    border-color: var(--blue);
+    transform: translateY(-2px);
+}
+
+.moo-project-link::after {
+    content: "↗";
+    transition: transform .2s;
+}
+
+.moo-project-link:hover::after {
+    transform: translate(2px, -2px);
+}
+
 /* ABOUT */
 
 .about {
@@ -591,6 +646,13 @@ footer {
 
     .game-frame {
         height: 240px;
+    }
+
+    .moo-project::before {
+        width: 180px;
+        height: 180px;
+        top: -50px;
+        right: -50px;
     }
 }
 
@@ -795,21 +857,23 @@ footer {
         </div>
     </section>
 
-    <section id="moo-project">
-    <div class="section-heading">
-        <small>03 / Organization</small>
-        <h2>The Moo Project</h2>
-        <p>
-            Além dos meus projetos individuais, também sou criador
-            e responsável pelo The Moo Project, uma organização
-            independente que reúne projetos com a identidade Moo.
-        </p>
-    </div>
+    <section id="moo-project" class="moo-project">
+        <div class="section-heading">
+            <small>03 / Organization</small>
+            <h2>The Moo Project</h2>
+            <p>
+                Além dos meus projetos individuais, também sou criador
+                e responsável pelo The Moo Project, uma organização
+                independente que reúne projetos com a identidade Moo.
+            </p>
+        </div>
 
-    <a class="button" href="https://themooproject.pixelcat.com.br"
-       target="_blank" rel="noopener">
-        Conhecer The Moo Project ↗
-    </a>
+        <a class="moo-project-link"
+           href="https://themooproject.pixelcat.com.br"
+           target="_blank"
+           rel="noopener">
+            Conhecer The Moo Project
+        </a>
     </section>
 
     <section id="sobre">
